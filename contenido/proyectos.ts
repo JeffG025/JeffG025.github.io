@@ -22,18 +22,16 @@ export const TECNOLOGIAS: Record<Proyecto, string> = {
   'cloud-commerce': 'Java 21, Spring Boot, React, MySQL, Stripe, Docker',
 };
 
-// GitHub abre la página de un repositorio vacío como si tuviera algo, así que se piden sus commits
-const repositorio = (nombre: string): Enlace => ({
-  url: `${GITHUB}/${nombre}`,
-  prueba: { url: `${GITHUB}/${nombre}/commits/main.atom`, tipo: 'application/atom+xml' },
+// La página de un repositorio vacío abre como cualquier otra; la API de GitHub sí dice si tiene algo
+const enGitHub = (url: string, consulta: string): Enlace => ({
+  url,
+  prueba: { url: `https://api.github.com/repos/JeffG025/${consulta}`, tipo: 'application/json' },
 });
+const repositorio = (nombre: string): Enlace => enGitHub(`${GITHUB}/${nombre}`, `${nombre}/commits?per_page=1`);
 const pagina = (nombre: string, resto = ''): Enlace => ({ url: `https://jeffg025.github.io/${nombre}/${resto}` });
 const estudio = (nombre: string, idioma: Idioma): Enlace => {
-  const ruta = `main/docs/${idioma === 'es' ? 'caso-de-estudio' : 'case-study'}.md`;
-  return {
-    url: `${GITHUB}/${nombre}/blob/${ruta}`,
-    prueba: { url: `https://raw.githubusercontent.com/JeffG025/${nombre}/${ruta}`, tipo: 'text/plain' },
-  };
+  const ruta = `docs/${idioma === 'es' ? 'caso-de-estudio' : 'case-study'}.md`;
+  return enGitHub(`${GITHUB}/${nombre}/blob/main/${ruta}`, `${nombre}/contents/${ruta}`);
 };
 
 export const enlacesDe = (idioma: Idioma): Record<Proyecto, Enlaces> => ({

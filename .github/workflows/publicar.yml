@@ -21,6 +21,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm enlaces
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }

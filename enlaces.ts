@@ -2,13 +2,18 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { enlacesDe } from './contenido/proyectos.ts';
 import type { Enlace } from './contenido/tipos.ts';
 
+// Con el permiso de GitHub Actions no hay límite bajo de consultas; solo viaja a la API de GitHub
+const permiso = (url: string): Record<string, string> =>
+  process.env.GITHUB_TOKEN && url.startsWith('https://api.github.com/') ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+
 // Abre, no existe, o no se supo: un sitio caído un momento conserva lo que se sabía de él
 export async function revisar({ url, prueba }: Enlace, espera = 1500): Promise<boolean | null> {
+  const destino = prueba?.url ?? url;
   for (let intento = 1; intento <= 3; intento++) {
     try {
-      const r = await fetch(prueba?.url ?? url, { signal: AbortSignal.timeout(20_000) });
+      const r = await fetch(destino, { headers: permiso(destino), signal: AbortSignal.timeout(20_000) });
       await r.body?.cancel();
-      if (r.status === 404 || r.status === 410) return false;
+      if ([404, 409, 410].includes(r.status)) return false;
       if (r.ok) return !prueba || (r.headers.get('content-type') ?? '').startsWith(prueba.tipo);
     } catch {
       // Sin red o fuera de tiempo: se intenta otra vez
