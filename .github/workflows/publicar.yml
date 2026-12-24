@@ -1,0 +1,35 @@
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Cada lunes revisa los enlaces y vuelve a publicar
+  schedule:
+    - cron: '0 12 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: publicar
+jobs:
+  sitio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm enlaces
+      - run: pnpm build
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+  # Publica solo si todo lo anterior pasó
+  pagina:
+    needs: sitio
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.publicar.outputs.page_url }}' }
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v5

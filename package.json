@@ -1,0 +1,21 @@
+{
+  "name": "portafolio-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "dev": "node --watch servir.ts",
+    "build": "tsc --noEmit && node construir.ts",
+    "enlaces": "node enlaces.ts",
+    "test": "node --test \"pruebas/*.prueba.ts\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
