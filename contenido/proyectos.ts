@@ -50,6 +50,6 @@ export const enlacesDe = (idioma: Idioma): Record<Proyecto, Enlaces> => ({
   hojaldre: { demo: pagina('hojaldre'), codigo: repositorio('hojaldre') },
   duelo: { demo: { url: 'https://duelo-express.pages.dev/' } },
   'mic-check': { demo: pagina('mic-check'), codigo: repositorio('mic-check') },
-  futbot: { codigo: repositorio('futbot') },
+  futbot: { demo: pagina('futbot', `?lang=${idioma}`), codigo: repositorio('futbot') },
   'cloud-commerce': { codigo: repositorio('cloud-commerce') },
 });
