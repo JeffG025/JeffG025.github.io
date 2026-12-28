@@ -7,18 +7,18 @@ export const NOMBRE_COMPLETO = 'Ian Jeffrey González Rosas';
 export const CORREO = 'jeffreygonzalez025@gmail.com';
 export const GITHUB = 'https://github.com/JeffG025';
 
-export const CASOS: Caso[] = ['vera', 'criba', 'foja', 'cryptomind', 'hojaldre', 'duelo'];
-export const OTROS: Otro[] = ['mic-check', 'futbot', 'cloud-commerce'];
+export const CASOS: Caso[] = ['vera', 'criba', 'foja', 'cryptomind', 'futbot', 'hojaldre', 'duelo'];
+export const OTROS: Otro[] = ['mic-check', 'cloud-commerce'];
 
 export const TECNOLOGIAS: Record<Proyecto, string> = {
   vera: 'Java 21, Spring Boot 4, PostgreSQL, pgvector, React, Preact, Docker, Gemini',
   criba: 'TypeScript, React, Node, SQLite, Docker, Gemini',
   foja: 'Java, Spring Boot 4, PostgreSQL, React, TypeScript, Gemini',
   cryptomind: 'Node, Express, React, Supabase, Groq, Stripe, Telegram',
+  futbot: 'Java 21, Spring Boot 4, React, Preact, Gemini',
   hojaldre: 'TypeScript, React, Canvas, IndexedDB, pdf-lib',
   duelo: 'JavaScript, WebSocket, WebRTC, Cloudflare Workers, Durable Objects',
   'mic-check': 'TypeScript, React, Node, Gemini',
-  futbot: 'Java, Spring Boot, React, Gemini',
   'cloud-commerce': 'Java 21, Spring Boot, React, MySQL, Stripe, Docker',
 };
 
@@ -47,9 +47,9 @@ export const enlacesDe = (idioma: Idioma): Record<Proyecto, Enlaces> => ({
     caso: estudio('crypto-analista-ia', idioma),
     informe: { url: 'https://crypto-analista-ia.vercel.app/transparencia' },
   },
+  futbot: { demo: pagina('futbot', `?lang=${idioma}`), codigo: repositorio('futbot') },
   hojaldre: { demo: pagina('hojaldre'), codigo: repositorio('hojaldre') },
   duelo: { demo: { url: 'https://duelo-express.pages.dev/' } },
   'mic-check': { demo: pagina('mic-check'), codigo: repositorio('mic-check') },
-  futbot: { demo: pagina('futbot', `?lang=${idioma}`), codigo: repositorio('futbot') },
   'cloud-commerce': { codigo: repositorio('cloud-commerce') },
 });

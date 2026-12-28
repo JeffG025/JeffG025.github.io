@@ -180,6 +180,17 @@ figcaption { margin-top: 0.75rem; color: var(--suave); font-size: 0.9375rem; lin
 .meta { position: absolute; top: -0.35rem; bottom: -0.35rem; border-left: 2px dashed #fff; }
 .valor { min-width: 3.4rem; font-weight: 700; }
 
+.pieza-futbot .lienzo { background: repeating-linear-gradient(#0d5c38 0 6rem, #0f643e 6rem 12rem); }
+.pieza-futbot .rotulo { color: #d8eade; }
+.pieza-futbot .cliente { background: #ffd23f; color: #14241b; }
+.pieza-futbot .globo ul { margin-top: 0.4rem; padding-left: 1.2rem; }
+.consulta { width: 100%; max-width: 34rem; padding: 0.5rem 1rem 0.75rem; border-spacing: 0; border-radius: 0 0 0.2rem 0.2rem; background: var(--papel); text-align: left; }
+.consulta caption { padding: 0.75rem 1rem 0; border-radius: 0.2rem 0.2rem 0 0; background: var(--papel); font-weight: 700; text-align: left; }
+.consulta code { display: block; color: var(--suave); font: 400 0.9375rem/1.5 ui-monospace, Consolas, monospace; }
+.consulta th:first-child { width: 6rem; }
+.consulta th { color: var(--suave); font-size: 0.9375rem; font-weight: 500; }
+.consulta th, .consulta td { padding: 0.15rem 0; }
+
 .pieza-hojaldre .lienzo { background: #0f4a40; color: #e6f4f0; }
 .hojas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-bottom: 1.5rem; font-size: 0.9375rem; }
 .hoja svg { width: 100%; background: #fff; border-radius: 0.2rem; }
@@ -216,7 +227,7 @@ footer { padding: 2.5rem 0 3rem; color: var(--suave); font-size: 0.9375rem; }
 .no-existe .enlaces { margin-top: 1.5rem; }
 
 @media (min-width: 48rem) {
-  .otros ul { grid-template-columns: repeat(3, 1fr); }
+  .otros ul { grid-template-columns: repeat(2, 1fr); }
   .herramientas div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
   .no-existe { grid-template-columns: 1fr 1fr; }
 }

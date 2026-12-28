@@ -4,7 +4,7 @@ export const en: Textos = {
   idioma: 'en',
   titulo: 'Jeffrey González, full-stack engineer: Java, React and applied AI',
   descripcion:
-    'Portfolio of Jeffrey González, a full-stack engineer in Mexico: Java, Spring Boot, React and applied AI. Six case studies you can open and try.',
+    'Portfolio of Jeffrey González, a full-stack engineer in Mexico: Java, Spring Boot, React and applied AI. Seven case studies you can open and try.',
   saltar: 'Skip to content',
   navegacion: 'Main',
   secciones: { trabajo: 'Work', experiencia: 'Experience', contacto: 'Contact' },
@@ -13,7 +13,7 @@ export const en: Textos = {
   linea: 'Full-stack engineer in Mexico. Java and Spring Boot, React, applied AI.',
   encabezado: 'I build software that shows [[where its answers come from.]]',
   entrada:
-    'An assistant that cites its source{vera}. A job finder that quotes the posting{criba}. An invoice reader that points at the number that doesn’t add up{foja}. A buy signal I tested, found worse than the market, and said so in public{cryptomind}. Also print sheets for cake toppers at exact size{hojaldre}, and a party game for up to eight phones{duelo}.',
+    'An assistant that cites its source{vera}. A job finder that quotes the posting{criba}. An invoice reader that points at the number that doesn’t add up{foja}. A buy signal I tested, found worse than the market, and said so in public{cryptomind}. A football chatbot that lists the data behind each answer{futbot}. Also print sheets for cake toppers at exact size{hojaldre}, and a party game for up to eight phones{duelo}.',
   fuentes: 'Sources',
   datos: [
     ['Based in', 'Chilpancingo, Mexico (UTC−6)'],
@@ -67,6 +67,16 @@ export const en: Textos = {
         'I replayed the same logic over five years of prices for 10 coins: 16,250 decisions. Its strongest buy signal was right less often than the market on its own. So I changed the question, from whether a price will go up to how far it can move in seven days.',
       resultado:
         'When the new range promises 80%, the price stays inside it [[82.9% of the time]], measured on data it had never seen. The original signal’s failure is still published on the app’s transparency page.',
+    },
+    futbot: {
+      nombre: 'FutBot',
+      tipo: 'A football chatbot that shows the data behind each answer',
+      problema:
+        'Ask a language model who won last weekend and it will give you a score, right or wrong. In football, where people know the results, one invented score is enough to lose their trust.',
+      solucion:
+        'It’s a chat you add to any website. The model doesn’t answer from memory: it picks among 15 lookups, such as tables, goals or line-ups, the server fetches the data, and the answer lists what was looked up. If the data isn’t available, it says so. Limits per visitor and per day keep it within the free quotas.',
+      resultado:
+        'The demo has 16 answers recorded from the real bot. A test checks 14 of them number by number: [[every number was in the question or the data]]. The other two, about upcoming matches, stay out of that test. 65 backend tests, and a 12 KB widget.',
     },
     hojaldre: {
       nombre: 'Hojaldre',
@@ -138,6 +148,14 @@ export const en: Textos = {
       alt: 'Expected range for the next seven days: $41,574 to $57,318 with 80% confidence, and a badge that says verified, hits 82.9%.',
       pie: 'Ten coins, five years of daily prices. The ranges were tested on the most recent 30% of the data. With stocks, the 80% range was right 80.8% of the time.',
     },
+    futbot: {
+      pregunta: 'Someone asks',
+      consulta: 'What the bot looked up',
+      columnas: ['Minute', 'Goal'],
+      respuesta: 'FutBot answers',
+      sinDatos: 'When it can’t get the data, it doesn’t guess',
+      pie: 'Recorded from the real bot. Match data from API-Football.',
+    },
     hojaldre: {
       cuadricula: 'Plain grid: 6 circles',
       formula: 'Hojaldre: 8 circles',
@@ -157,11 +175,6 @@ export const en: Textos = {
         nombre: 'Mic Check',
         texto:
           'Rehearse technical interviews out loud, in English or Spanish. It measures length and pauses with plain code; with a Gemini key it also transcribes and corrects.',
-      },
-      futbot: {
-        nombre: 'FutBot',
-        texto:
-          'A football chatbot that goes on any site with one script tag and answers with live league data, within its provider’s limit of 10 requests a minute.',
       },
       'cloud-commerce': {
         nombre: 'CloudCommerce',

@@ -1,6 +1,6 @@
 # Portfolio website
 
-The source of **[jeffg025.github.io](https://jeffg025.github.io/)**, my portfolio in English and Spanish: six projects you can open and try, each with its problem, solution and result.
+The source of **[jeffg025.github.io](https://jeffg025.github.io/)**, my portfolio in English and Spanish: seven projects you can open and try, each with its problem, solution and result.
 
 ![I build software that shows where its answers come from](estatico/compartir-en.png)
 
@@ -8,7 +8,7 @@ The source of **[jeffg025.github.io](https://jeffg025.github.io/)**, my portfoli
 
 - **It never shows a dead link.** Before publishing, `pnpm enlaces` opens every demo, repository and case study. Whatever doesn't exist or is still empty is left out, and a site that is down for a moment keeps its last known state. It runs again every Monday.
 - **Both languages give the same figures.** A test compares the numbers in the English and Spanish texts, so a result can't be updated in only one of them.
-- **Exhibits instead of screenshots, where possible.** Vera's conversation, CryptoMind's bars and Hojaldre's circles are HTML and SVG drawn from recorded data: sharp, readable on a phone, and open to a screen reader. The real screenshots have their own crop for phones.
+- **Exhibits instead of screenshots, where possible.** Vera's and FutBot's conversations, CryptoMind's bars and Hojaldre's circles are HTML and SVG drawn from recorded data: sharp, readable on a phone, and open to a screen reader. The real screenshots have their own crop for phones.
 - **No framework.** Node runs the TypeScript directly and writes static HTML. Each page is about 12 KB compressed, plus one font file and images that load as you scroll. The only scripts are the theme button and the line that remembers your choice.
 
 ## Run it

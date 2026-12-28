@@ -1,7 +1,7 @@
 export type Idioma = 'en' | 'es';
 
-export type Caso = 'vera' | 'criba' | 'foja' | 'cryptomind' | 'hojaldre' | 'duelo';
-export type Otro = 'mic-check' | 'futbot' | 'cloud-commerce';
+export type Caso = 'vera' | 'criba' | 'foja' | 'cryptomind' | 'futbot' | 'hojaldre' | 'duelo';
+export type Otro = 'mic-check' | 'cloud-commerce';
 export type Proyecto = Caso | Otro;
 
 export interface Enlace {
@@ -66,6 +66,14 @@ export interface Textos {
       columnas: [string, string];
       app: string;
       alt: string;
+      pie: string;
+    };
+    futbot: {
+      pregunta: string;
+      consulta: string;
+      columnas: [string, string];
+      respuesta: string;
+      sinDatos: string;
       pie: string;
     };
     hojaldre: { cuadricula: string; formula: string; alt: string; pie: string };

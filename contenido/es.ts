@@ -4,7 +4,7 @@ export const es: Textos = {
   idioma: 'es',
   titulo: 'Jeffrey González, desarrollador full-stack: Java, React e IA aplicada',
   descripcion:
-    'Portafolio de Jeffrey González, desarrollador full-stack en México: Java, Spring Boot, React e IA aplicada. Seis casos que puedes abrir y probar.',
+    'Portafolio de Jeffrey González, desarrollador full-stack en México: Java, Spring Boot, React e IA aplicada. Siete casos que puedes abrir y probar.',
   saltar: 'Ir al contenido',
   navegacion: 'Principal',
   secciones: { trabajo: 'Proyectos', experiencia: 'Experiencia', contacto: 'Contacto' },
@@ -13,7 +13,7 @@ export const es: Textos = {
   linea: 'Desarrollador full-stack en México. Java y Spring Boot, React e IA aplicada.',
   encabezado: 'Hago software que enseña [[de dónde salen sus respuestas.]]',
   entrada:
-    'Un asistente que cita su fuente{vera}. Un buscador de empleo que muestra la frase de la vacante{criba}. Un lector de facturas que señala la cifra que no cuadra{foja}. Una señal de compra que probé, salió peor que el mercado y así lo publiqué{cryptomind}. También hojas de impresión para toppers a tamaño exacto{hojaldre} y un juego de fiesta para hasta ocho celulares{duelo}.',
+    'Un asistente que cita su fuente{vera}. Un buscador de empleo que muestra la frase de la vacante{criba}. Un lector de facturas que señala la cifra que no cuadra{foja}. Una señal de compra que probé, salió peor que el mercado y así lo publiqué{cryptomind}. Un chatbot de fútbol que enseña los datos de cada respuesta{futbot}. También hojas de impresión para toppers a tamaño exacto{hojaldre} y un juego de fiesta para hasta ocho celulares{duelo}.',
   fuentes: 'Fuentes',
   datos: [
     ['Vivo en', 'Chilpancingo, México (UTC−6)'],
@@ -66,6 +66,16 @@ export const es: Textos = {
         'Repetí la misma lógica sobre cinco años de precios de 10 monedas: 16,250 decisiones. Su señal de compra más fuerte acertaba menos que el mercado por sí solo. Entonces cambié la pregunta: de si el precio va a subir, a cuánto se puede mover en siete días.',
       resultado:
         'Cuando el nuevo rango promete 80%, el precio queda dentro [[82.9% de las veces]], medido con datos que no había visto. La falla de la señal original sigue publicada en la página de transparencia de la aplicación.',
+    },
+    futbot: {
+      nombre: 'FutBot',
+      tipo: 'Chatbot de fútbol que enseña los datos de cada respuesta',
+      problema:
+        'Si le preguntas a un modelo de lenguaje quién ganó el fin de semana, te da un marcador, sea cierto o no. En el fútbol la gente se sabe los resultados: un solo marcador inventado basta para que ya no le crean.',
+      solucion:
+        'Es un chat que se agrega a cualquier página. El modelo no contesta de memoria: elige entre 15 consultas, como tablas, goles o alineaciones, el servidor trae los datos y la respuesta dice qué se consultó. Si no puede conseguir el dato, lo dice. Los límites por visitante y por día lo mantienen dentro de los planes gratuitos.',
+      resultado:
+        'La demo tiene 16 respuestas grabadas del bot real. Una prueba revisa 14 cifra por cifra: [[todas estaban en la pregunta o en los datos]]. Las otras dos, sobre próximos partidos, quedan fuera de esa prueba. 65 pruebas del servidor y un widget de 12 KB.',
     },
     hojaldre: {
       nombre: 'Hojaldre',
@@ -128,6 +138,14 @@ export const es: Textos = {
       alt: 'Rango esperado para los siguientes siete días: de USD 41,574 a USD 57,318 con 80% de confianza, y una etiqueta que dice verificado, acierta 82.9%.',
       pie: 'Diez monedas, cinco años de precios diarios. Los rangos se probaron con el 30% más reciente de los datos. En acciones, el rango de 80% acertó 80.8% de las veces.',
     },
+    futbot: {
+      pregunta: 'Alguien pregunta',
+      consulta: 'Lo que consultó el bot',
+      columnas: ['Minuto', 'Gol'],
+      respuesta: 'FutBot contesta',
+      sinDatos: 'Si no puede conseguir el dato, no lo inventa',
+      pie: 'Grabado con el bot real. Datos del partido de API-Football.',
+    },
     hojaldre: {
       cuadricula: 'Cuadrícula simple: 6 círculos',
       formula: 'Hojaldre: 8 círculos',
@@ -147,11 +165,6 @@ export const es: Textos = {
         nombre: 'Mic Check',
         texto:
           'Para ensayar entrevistas técnicas en voz alta, en inglés o español. Mide duración y pausas con código; con una clave de Gemini también transcribe y corrige.',
-      },
-      futbot: {
-        nombre: 'FutBot',
-        texto:
-          'Chatbot de fútbol que se instala en cualquier página con una línea de código y contesta con datos de ligas en vivo, sin pasar el límite de 10 consultas por minuto de su proveedor.',
       },
       'cloud-commerce': {
         nombre: 'CloudCommerce',

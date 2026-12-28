@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { CUADRICULA, FORMULA, HOJA, RANGOS, SENAL, VERA } from './contenido/datos.ts';
+import { CUADRICULA, FORMULA, FUTBOT, HOJA, RANGOS, SENAL, VERA } from './contenido/datos.ts';
 import type { Caso, Textos } from './contenido/tipos.ts';
 import { esc } from './html.ts';
 
@@ -87,6 +87,30 @@ function cryptomind(t: Textos): string {
   );
 }
 
+function futbot(t: Textos): string {
+  const p = t.piezas.futbot;
+  const r = FUTBOT[t.idioma];
+  return figura(
+    'futbot',
+    `<div class="charla">
+      <p class="rotulo">${esc(p.pregunta)}</p>
+      <p class="globo cliente">${esc(r.pregunta)}</p>
+      <p class="rotulo">${esc(p.consulta)}</p>
+      <table class="consulta">
+        <caption><code>${FUTBOT.herramienta}</code> ${esc(FUTBOT.partido)}</caption>
+        <thead><tr>${p.columnas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${FUTBOT.goles.map(([minuto, jugador]) => `<tr><td>${marcas(`[[${minuto}]]`)}</td><td>${esc(jugador)}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="rotulo">${esc(p.respuesta)}</p>
+      <div class="globo"><p>${esc(r.respuesta)}</p><ul>${r.lista.map((gol) => `<li>${marcas(gol)}</li>`).join('')}</ul></div>
+      <p class="rotulo aparte">${esc(p.sinDatos)}</p>
+      <p class="globo cliente">${esc(r.sinPregunta)}</p>
+      <p class="globo">${esc(r.sinRespuesta)}</p>
+    </div>`,
+    p.pie,
+  );
+}
+
 function hojaldre(t: Textos): string {
   const p = t.piezas.hojaldre;
   const { ancho, alto, diametro } = HOJA;
@@ -120,6 +144,8 @@ export function pieza(id: Caso, t: Textos): string {
       return foja(t);
     case 'cryptomind':
       return cryptomind(t);
+    case 'futbot':
+      return futbot(t);
     case 'hojaldre':
       return hojaldre(t);
     case 'duelo':
